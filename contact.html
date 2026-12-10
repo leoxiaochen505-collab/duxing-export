@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Send a Specification | Du Xing Trading</title>
+<meta name="description" content="Send your drawing or specification for industrial dust collection, roll forming machines or oil pumps. Reply within two business days. Email, WhatsApp or the form below.">
+<link rel="canonical" href="https://www.your-domain.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Du Xing Trading">
+<meta property="og:url" content="https://www.your-domain.com/contact.html">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/"><span class="brand-mark">DX</span><span class="brand-name">Du Xing<em>Trading</em></span></a>
+    <nav class="nav" id="nav">
+      <a href="/products.html">Products</a><a href="/about.html">Company</a><a href="/contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="#inquiryForm">Request a quote</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Inquiry</p>
+      <h1>Tell us what you need to source.</h1>
+      <p class="lede">A drawing, a target output, a dust description or a photo of the nameplate — anything is enough to start. We reply within two business days, Monday to Friday.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:clamp(32px,4vw,52px)">
+    <div class="wrap form-wrap">
+
+      <form class="form" id="inquiryForm" method="post" action="/api/inquiry" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="country">Country / region</label>
+            <input id="country" name="country" type="text" autocomplete="country-name" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="interest">Product line</label>
+            <select id="interest" name="interest">
+              <option value="">Not sure yet</option>
+              <option>Dust collection equipment</option>
+              <option>Roll forming machines</option>
+              <option>Oil pump equipment</option>
+              <option>Mixed / several lines</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">What are you looking for? <span class="req">*</span></label>
+            <textarea id="message" name="message" maxlength="4000" required placeholder="e.g. One roofing sheet roll forming machine, 0.3–1.2 mm material, PLC control, destination port ______. Or: bag dust collector for cement plant flue gas, ____ m3/h."></textarea>
+            <span class="hint">You can email a drawing or specification afterwards — we will match it to this inquiry.</span>
+          </div>
+
+          <!-- honeypot: real people never fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field full">
+            <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:.86rem">
+              <input type="checkbox" name="consent" value="yes" required style="width:auto;margin-top:3px">
+              <span>I agree to be contacted about this inquiry. Details are used for the quotation only and are not shared.</span>
+            </label>
+          </div>
+
+          <!-- Cloudflare Turnstile：拿到 site key 后取消注释，并把 SITE_KEY 换成真实值
+          <div class="turnstile-slot cf-turnstile" data-sitekey="SITE_KEY" data-theme="light"></div>
+          <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+          -->
+        </div>
+
+        <div class="form-foot">
+          <button class="btn" type="submit">Send inquiry</button>
+          <p class="form-note">No newsletter, no follow-up sequences. One reply from a person.</p>
+        </div>
+        <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="aside-card">
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px">Direct</p>
+          <p style="margin:0"><a class="mail" href="mailto:duxingmaoyi@foxmail.com">duxingmaoyi@foxmail.com</a></p>
+        </div>
+        <ul>
+          <li><strong>Phone / WhatsApp</strong>+86 150 0123 7599</li>
+          <li><strong>Hours</strong>Mon–Fri, 09:00–18:00 GMT+8</li>
+          <li><strong>Based in</strong>China</li>
+          <li><strong>Response time</strong>Within 2 business days</li>
+        </ul>
+        <p class="small muted" style="margin:0">For an urgent replacement part or a downtime issue, put “URGENT” in the subject line — we triage those first.</p>
+
+        <div style="border-top:1px solid var(--line);padding-top:18px">
+          <p class="eyebrow" style="margin-bottom:10px">What happens next</p>
+          <ol class="mini-steps">
+            <li>We read your specification and confirm which configuration we can supply.</li>
+            <li>You get one quote: model, capacity, lead time, packing, warranty and Incoterm.</li>
+            <li>Approve the drawing or a trial piece, then we produce, inspect and book the freight.</li>
+          </ol>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand brand-foot" href="/"><span class="brand-mark">DX</span><span class="brand-name">Du Xing<em>Trading</em></span></a>
+      <p class="muted small">Industrial dust collection, roll forming and oil pump equipment. Export documentation and freight handled in-house.</p>
+    </div>
+    <div><p class="foot-title">Site</p><ul><li><a href="/products.html">Products</a></li><li><a href="/about.html">Company</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+    <div><p class="foot-title">Contact</p><ul><li><a href="mailto:duxingmaoyi@foxmail.com">duxingmaoyi@foxmail.com</a></li><li>WhatsApp +86 150 0123 7599</li><li>Mon–Fri, 09:00–18:00 GMT+8</li></ul></div>
+  </div>
+  <div class="wrap foot-base"><p class="small muted">© <span id="year">2026</span> Du Xing Trading Co., Ltd. All rights reserved.</p></div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
