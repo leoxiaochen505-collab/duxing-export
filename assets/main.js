@@ -36,6 +36,37 @@
     status.textContent = text;
   }
 
+  // Fallback: build a pre-filled mailto so inquiries are never lost when
+  // the server-side mail service is not configured yet.
+  function sayMailFallback(data) {
+    if (!status) return;
+    var to = 'duxingmaoyi@foxmail.com';
+    var subject = 'Inquiry — ' + (data.interest || 'Industrial equipment');
+    var body = [
+      'Name: ' + (data.name || ''),
+      'Company: ' + (data.company || ''),
+      'Email: ' + (data.email || ''),
+      'Interest: ' + (data.interest || ''),
+      '',
+      'Message:',
+      data.message || ''
+    ].join('\n');
+    var href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+    status.className = 'status err';
+    status.textContent = '';
+    var p = document.createElement('span');
+    p.appendChild(document.createTextNode('Our form service is temporarily unavailable. Please send your inquiry by email — '));
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = 'open pre-filled email';
+    a.style.textDecoration = 'underline';
+    a.style.fontWeight = '600';
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(' (your message is already filled in).'));
+    status.appendChild(p);
+  }
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (submit.disabled) return;
@@ -62,11 +93,14 @@
       if (res.ok && out.ok) {
         form.reset();
         say('ok', 'Thank you — your inquiry is in. We reply within two business days.');
+      } else if (res.status === 500 && /mail is not configured/i.test(out.error || '')) {
+        // Mail service not set up on this deployment — offer one-click email fallback.
+        sayMailFallback(data);
       } else {
         say('err', out.error || 'Something went wrong. Please email us directly instead.');
       }
     } catch (err) {
-      say('err', 'Network error. Please email us directly instead.');
+      sayMailFallback(data);
     } finally {
       submit.disabled = false;
       submit.textContent = label;
