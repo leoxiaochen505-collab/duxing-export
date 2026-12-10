@@ -3,6 +3,10 @@
 纯静态（HTML/CSS/JS，无构建步骤），表单走 Cloudflare Pages Functions。
 不需要服务器、不需要数据库、不需要备案。总成本：域名年费，其余 0。
 
+**线上地址**：https://duxing-export.pages.dev/
+**表单邮件**：已配置 Resend（发件 onboarding@resend.dev → 收件 leoxiaochen505@gmail.com），
+环境变量在 Cloudflare Pages → Settings → Environment variables。若未配置，前端自动降级为 mailto 一键发信。
+
 **公司定位**：Du Xing Trading（独行贸易）—— 中国工业设备国际贸易公司，
 主营三大产品线：工业除尘设备、辊压成型机、油泵设备。
 
